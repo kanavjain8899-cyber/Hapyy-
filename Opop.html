@@ -1,0 +1,62 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday E‑Card</title>
+  <style>
+    body {background:linear-gradient(135deg,#ffe6eb,#fff5cc);margin:0;font-family:'Poppins',sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;flex-direction:column;text-align:center;}
+    h1 {color:#ff4d6d;font-size:3em;margin-bottom:0;}
+    h2 {color:#333;margin-top:0;}
+    .card {background:#fff;padding:30px 50px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,0.1);}
+    button {background:#ff4d6d;color:white;border:none;padding:12px 20px;border-radius:8px;cursor:pointer;margin-top:20px;font-size:1em;}
+    button:hover {background:#ff3355;}
+    canvas {margin-top:30px;border-radius:12px;box-shadow:0 0 15px rgba(0,0,0,0.1);}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🎉 Happy Birthday! 🎂</h1>
+    <h2 id="name">Dear Friend</h2>
+    <p>Wishing you a day filled with happiness and a year filled with joy!</p>
+    <button id="playMusic">Play Birthday Song 🎵</button>
+    <button id="stopMusic">Stop Music ⏹️</button>
+    <canvas id="birthdayCard" width="500" height="300"></canvas>
+  </div><audio id="birthdaySong" src="https://cdn.pixabay.com/download/audio/2021/09/06/audio_9a1c78a2e5.mp3?filename=happy-birthday-to-you-14360.mp3"></audio>
+
+  <script>
+    const nameElement = document.getElementById('name');
+    const playMusicBtn = document.getElementById('playMusic');
+    const stopMusicBtn = document.getElementById('stopMusic');
+    const song = document.getElementById('birthdaySong');
+    const canvas = document.getElementById('birthdayCard');
+    const ctx = canvas.getContext('2d');
+
+    // Draw a colorful e-card
+    function drawCard(name = 'Friend') {
+      const gradient = ctx.createLinearGradient(0, 0, 500, 300);
+      gradient.addColorStop(0, '#ffb6c1');
+      gradient.addColorStop(1, '#fff');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, 500, 300);
+
+      ctx.fillStyle = '#ff4d6d';
+      ctx.font = '28px Poppins';
+      ctx.fillText('🎂 Happy Birthday!', 130, 100);
+
+      ctx.fillStyle = '#333';
+      ctx.font = '22px Poppins';
+      ctx.fillText(`Dear ${name}`, 180, 150);
+
+      ctx.font = '16px Poppins';
+      ctx.fillText('Wishing you laughter, love, and cake!', 100, 200);
+    }
+
+    drawCard();
+
+    // Music controls
+    playMusicBtn.addEventListener('click', () => song.play());
+    stopMusicBtn.addEventListener('click', () => song.pause());
+  </script></body>
+</html>
